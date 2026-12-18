@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A simple TV show explorer and episode guide powered by TVmaze.">
+  <title>ScreenGuide | TV Show Explorer</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#" aria-label="ScreenGuide home">Screen<span>Guide</span></a>
+      <p>Find a show. Plan your next watch.</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero" aria-labelledby="page-title">
+      <p class="eyebrow">YOUR PERSONAL TV GUIDE</p>
+      <h1 id="page-title">Discover your next<br><span>favourite show.</span></h1>
+      <p class="intro">Search television shows and explore their episodes. Filter by season and see how much time you need to watch.</p>
+      <form id="search-form" class="search-form" role="search">
+        <label class="sr-only" for="show-search">Search television shows</label>
+        <input id="show-search" type="search" placeholder="Try The Office, Friends, or Sherlock..." autocomplete="off" required>
+        <button type="submit">Search shows</button>
+      </form>
+      <p class="hint">Search by show title, then select a result to view its episode guide.</p>
+    </section>
+
+    <section id="status" class="status" role="status" aria-live="polite">Start by searching for a television show.</section>
+
+    <section id="results-section" class="section hidden" aria-labelledby="results-heading">
+      <div class="section-heading">
+        <div><p class="eyebrow">SEARCH RESULTS</p><h2 id="results-heading">Choose a show</h2></div>
+      </div>
+      <div id="results" class="results-grid"></div>
+    </section>
+
+    <section id="show-section" class="section hidden" aria-labelledby="show-title">
+      <div id="show-details" class="show-card"></div>
+
+      <div class="episode-tools">
+        <div>
+          <p class="eyebrow">EPISODE GUIDE</p>
+          <h2>Explore the episodes</h2>
+        </div>
+        <div class="filter-control">
+          <label for="season-filter">Filter by season</label>
+          <select id="season-filter" disabled>
+            <option value="all">All seasons</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="stats-grid" aria-label="Episode statistics">
+        <article class="stat-card">
+          <span class="stat-label">Episodes shown</span>
+          <strong id="episode-count">—</strong>
+        </article>
+        <article class="stat-card">
+          <span class="stat-label">Total watch time</span>
+          <strong id="runtime-total">—</strong>
+        </article>
+        <article class="stat-card">
+          <span class="stat-label">Seasons</span>
+          <strong id="season-count">—</strong>
+        </article>
+      </div>
+      <p id="runtime-equivalent" class="equivalent" aria-live="polite">Watch-time information will appear here.</p>
+      <div id="episodes" class="episodes-list"></div>
+    </section>
+
+    <footer class="site-footer">
+      <p>Show and episode information provided by <a href="https://www.tvmaze.com/" target="_blank" rel="noopener noreferrer">TVmaze</a>.</p>
+      <p>ScreenGuide is an educational project and is not affiliated with TVmaze.</p>
+    </footer>
+  </main>
+</body>
+</html>
